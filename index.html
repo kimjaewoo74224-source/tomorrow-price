@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><script src="/kit/log.js" data-game="tomorrow-price"></script><script src="/kit/kit.js" data-game="tomorrow-price" defer></script><title>내일의 가격 V9.27 | 무너진 신뢰</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><script src="/kit/log.js" data-game="tomorrow-price"></script><script src="/kit/kit.js" data-game="tomorrow-price" defer></script><title>내일의 가격 V9.28 | 무너진 신뢰</title>
 <meta name=description content="2008년 금융위기를 신입사원의 월급으로 겪어 보는 금융 교육 게임. 모으고, 투자하고, 가족의 전세금을 지켜 보세요."><meta property="og:type" content="website"><meta property="og:url" content="https://kimjaewoo74224-source.github.io/tomorrow-price/"><meta property="og:title" content="내일의 가격"><meta property="og:description" content="2008년 금융위기를 신입사원의 월급으로 겪어 보는 금융 교육 게임. 모으고, 투자하고, 가족의 전세금을 지켜 보세요."><meta property="og:image" content="https://kimjaewoo74224-source.github.io/tomorrow-price/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="노을 지는 한강을 건너는 지하철과 게임 제목"><meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#09121d;color:#fff8eb;font:16px/1.55 "Apple SD Gothic Neo",sans-serif;word-break:keep-all;--sun:#ffc078}
@@ -364,6 +364,8 @@ figure img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; ob
 .docs .see { width: min(720px, 100%); } .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .tabs button { font-size: 19px; font-weight: 900; } .dots { display: flex; justify-content: center; gap: 6px; margin-top: 4px; } .dots i { width: 14px; height: 14px; border: 2px solid var(--ink); border-radius: 50%; background: #fffdf4; } .dots .on { background: #2f9e6a; }
 .docs .paper { width: 100%; padding: 8px 22px; } .docs .paper button { display: block; width: 100%; text-align: left; font-size: 20px; font-weight: 700; padding: 12px 0; }
 .docs .acts { display: flex; justify-content: flex-end; }
+/* 문장을 누를 때마다 다시 그려도 종이가 깜빡이거나 자리가 밀리지 않게 한다 */
+.docs .paper { animation: none; } .docs .mid { align-items: flex-start; justify-content: flex-start; } .docs .see { margin: 0 auto; }
 .news .see { width: min(820px, 100%); height: 100%; } .news .see img { flex: 1; min-height: 0; object-fit: cover; border: 3px solid var(--ink); }
 .chain .see { width: 100%; } .flow920 { list-style: none; counter-reset: n; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 34px; }
 .flow920 li { counter-increment: n; position: relative; background: var(--paper) padding-box; border: 8px solid transparent; border-image: var(--strip) 8 fill / 8px stretch; padding: 16px 12px; min-height: 104px; display: grid; place-content: center; text-align: center; font-size: 21px; font-weight: 900; } .flow920 b { font-size: 16px; }
@@ -1130,7 +1132,7 @@ function data7(withNote=false){
  const a=account(),{s,held,ending,value}=a,cr=snap7(47),before=snap7(22),sep=snap7(41),start=x.from7||({14:4,28:7,40:10}[hist[0]?.p]||1)
  const wage=[x.a,x.b,x.c].map((arr,i)=>({장면:[2,4,7][i],월:['2007-03','2007-05','2008-03'][i],...Object.fromEntries(arr.map((v,j)=>[money[j],v*250000]))}))
  const invested=wage.reduce((n,w)=>n+w[money[1]],x.extra||0)
- return {형식:'내일의 가격 V9.27 · EP.01',정산내역:recap92(a),보유현황:(h=>({평균매입지수_pt:h.avg,현재지수_pt:h.price,기준일:h.date,매입원금:h.cost,평가액:h.value,평가손익_미실현:h.pnl,확정손익_매도분:h.realized}))(hold93(a)),순자산변화:change92(a),개인목표:progress9(),목표해설:goalLesson9(),주문바꿔보기_2009년3월:(w=>w?{설명:'다른 선택은 그대로, 2008.10.27 주문만 바꿔 다시 계산. 내 회차에 없던 3월 질문은 하지 않음으로 계산. 못낸이유가 계산 가정이면 그 주문이 더 나빴다고 해석하지 말 것',행:w.rows}:null)(whatIf96()),사내모의투자_종목vs지수:data97(),리밸런싱_연습:data918(),폭락전계획:x.plan==null?null:{'2008-09-19 · 20% 더 떨어지면':plans920[x.plan],실제주문:held?decisions[x.order]:'가진 주식 없음'},개념확인:(x.quiz||[]).length?quiz92.slice(0,x.quiz.length).map((q,i)=>({개념:q[0],결과:x.quiz[i]===q[3]?'맞음':'틀림'})):null,행동편향:(b=>({가장강한편향:b.top?.편향||null,연구근거:b.top?.연구근거||null,점수:b.score,태그:b.tags,편향을피한선택:b.good}))(bias94()),투자성향:(t=>({성향:t.name,특징:t.trait,강점:t.good,주의할점:t.warn,상황:t.situation||null,판정근거:t.basis}))(type94()),단위:'모의 원화 · 실제 자산 아님',직접시작장면:start,예시기록:start>1?'1~'+(start-1)+'장은 자동 설정. 이후 잔액에도 영향':'없음',결말:'ABCD'[ending]+' · '+names6[ending],
+ return {형식:'내일의 가격 V9.28 · EP.01',정산내역:recap92(a),보유현황:(h=>({평균매입지수_pt:h.avg,현재지수_pt:h.price,기준일:h.date,매입원금:h.cost,평가액:h.value,평가손익_미실현:h.pnl,확정손익_매도분:h.realized}))(hold93(a)),순자산변화:change92(a),개인목표:progress9(),목표해설:goalLesson9(),주문바꿔보기_2009년3월:(w=>w?{설명:'다른 선택은 그대로, 2008.10.27 주문만 바꿔 다시 계산. 내 회차에 없던 3월 질문은 하지 않음으로 계산. 못낸이유가 계산 가정이면 그 주문이 더 나빴다고 해석하지 말 것',행:w.rows}:null)(whatIf96()),사내모의투자_종목vs지수:data97(),리밸런싱_연습:data918(),폭락전계획:x.plan==null?null:{'2008-09-19 · 20% 더 떨어지면':plans920[x.plan],실제주문:held?decisions[x.order]:'가진 주식 없음'},개념확인:(x.quiz||[]).length?quiz92.slice(0,x.quiz.length).map((q,i)=>({개념:q[0],결과:x.quiz[i]===q[3]?'맞음':'틀림'})):null,행동편향:(b=>({가장강한편향:b.top?.편향||null,연구근거:b.top?.연구근거||null,점수:b.score,태그:b.tags,편향을피한선택:b.good}))(bias94()),투자성향:(t=>({성향:t.name,특징:t.trait,강점:t.good,주의할점:t.warn,상황:t.situation||null,판정근거:t.basis}))(type94()),단위:'모의 원화 · 실제 자산 아님',직접시작장면:start,예시기록:start>1?'1~'+(start-1)+'장은 자동 설정. 이후 잔액에도 영향':'없음',결말:'ABCD'[ending]+' · '+names6[ending],
  가족지원내역:support8(),판단기록:x.diary||[],확신도척도:'1 매우 낮음 ~ 5 매우 높음 · null은 미응답',급여배분:wage,누적매수액:invested,급여산정:payBasis,급여명세:payroll91,직접배분350만원중매수비율_pct:+(invested/35000).toFixed(2),
  선택기록:[
  [1,'친구의 수익 자랑에 대한 답장',nodes.s01.choice.options[x.r].text],
@@ -1161,7 +1163,7 @@ function preview7(){$('preview7').value=combined7();$('status7').textContent=''}
 function export7(ext){
  const link=document.createElement('a'),json=ext==='json'
  link.href=URL.createObjectURL(new Blob([json?JSON.stringify(data7($('allow7').checked),null,2):'\ufeff'+combined7()],{type:json?'application/json':'text/plain;charset=utf-8'}))
- link.download='내일의가격_V9.27_AI분석.'+ext;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+ link.download='내일의가격_V9.28_AI분석.'+ext;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
  $('status7').textContent=json?'JSON은 기록 전용입니다. 요청문도 함께 복사하세요.':'TXT 저장을 요청했습니다. 파일에 요청문과 기록이 들어 있습니다.'
 }
 async function copy7(all){
@@ -1173,7 +1175,7 @@ async function copy7(all){
 }
 function pages8(note,personal=false){
  const d=data7(),a=account(),f=d.가족지원내역,c=snap7(47),diary=x.diary||[],ys=d.연말비교_10월잔여분만_후속인출없음
- const head=(i,title)=>`<div class="folio8"><div class="mast8">내일의 가격　 /　 EP.01　 무너진 신뢰 <span>V9.27　　 ${['','1부 · 선택과 결과','2부 · 선택의 순간','3부 · 목표와 행동','부록 · 데이터 출처'][i]}</span></div><h1>${title}</h1><div class="by8">${d.결말}　 ·　${d.직접시작장면}장부터 직접 플레이　 ·　${d.예시기록==='없음'?'예시 선택 없음':d.예시기록}</div>`
+ const head=(i,title)=>`<div class="folio8"><div class="mast8">내일의 가격　 /　 EP.01　 무너진 신뢰 <span>V9.28　　 ${['','1부 · 선택과 결과','2부 · 선택의 순간','3부 · 목표와 행동','부록 · 데이터 출처'][i]}</span></div><h1>${title}</h1><div class="by8">${d.결말}　 ·　${d.직접시작장면}장부터 직접 플레이　 ·　${d.예시기록==='없음'?'예시 선택 없음':d.예시기록}</div>`
  const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+escape8(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
  const grid=items=>'<div class="metrics8">'+items.map(([t,v])=>'<div>'+t+'<strong>'+v+'</strong></div>').join('')+'</div>'
  let one=head(1,personal?nick9()+'의 금융 학습 기록':'나의 금융 학습 기록')+flow93()+grid([['월급으로 산 주식 합계',won(d.누적매수액)],['가족에게 보탠 전세금',won(f.전체가족지원)],['투자로 생긴 이익·손실',won(a.profit)]])
@@ -1192,13 +1194,13 @@ function print7(){
 }
 function shareHTML8(){
  const html='<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>내일의 가격 · 금융 학습 기록</title><style>'+document.getElementById('paperStyle8').textContent+'</style><body style="margin:0;background:#e6e8ed"><div id="print7" style="display:block">'+pages8($('note8').checked?x.rule:'')+'</div></body></html>'
- download8(html,'text/html;charset=utf-8','내일의가격_V9.27_공유리포트.html')
+ download8(html,'text/html;charset=utf-8','내일의가격_V9.28_공유리포트.html')
  $('status7').textContent='공유용 HTML에 이번 회차의 판단 기록과 모의 금액이 들어 있습니다.'
 }
 function report6(){
 const a=account(),{s,first,second,ending,held,profit,value,paid,octSale}=a
 const body=['내일의 가격   |   EP.01   무너진 신뢰','결말 '+ 'ABCD'[ending]+' · '+names6[ending],'',payBasis,...payroll91.map(m=>m.월+' · 직접 배분 '+won(m.직접배분)+' · 자동 현금 '+won(m.자동현금)),recap92(a),'시작 대비 변화 '+change92(a),'2009년 3월 약속 이행','9월 미납 '+won(first)+' / 3월 미납 '+won(second),lines8(),'고객 신뢰 '+s.client+' · '+(x.done?'처리 완료':'미완료'),'','2008년 10월 24일의 판단',held?decisions[x.order]+' · '+whyOf():'가진 주식 없음',a.octBuy?'10월 27일 더 산 주식 '+won(a.octBuy):'10월 27일 판 돈(매도 대금) '+won(octSale),'','10월에 가진 주식만 비교 · 이후 인출 없음',...[px.y10,px.y11].map((y,i)=>(2010+i)+'년 말   '+[1,.5,0].map((k,j)=>decisions[j]+' '+won(held*(k*px.exec+(1-k)*y))).join(' / ')),'','2011년 말 내 기록','개인 현금 '+won(s.cash)+' / 주식 지금 가치(평가액) '+won(value),'남은 대출 '+won(s.loan)+' / 내 재산(순자산) '+won(s.cash+value-s.loan-a.repairLeft),'투자로 생긴 이익·손실(누적 손익) '+won(profit),'','게임에서 보인 투자성향 · '+type94().name,'',player9().name+' · '+progress9().목표+' '+won(progress9().목표액)+' · '+progress9().상태,goalLesson9(),'나의 투자 원칙', $('rule').value||'아직 작성하지 않았습니다.','','코스피 가격지수 기반 모의 거래. 배당·세금·수수료 제외. 인물과 상품은 가상입니다.'].join('\n')
-let link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff',body],{type:'text/plain;charset=utf-8'}));link.download='내일의가격_V9.27_나의금융리포트.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+let link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff',body],{type:'text/plain;charset=utf-8'}));link.download='내일의가격_V9.28_나의금융리포트.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 }
 function badgeEnd(i){return '<span class="badgeA">ENDING '+'ABCD'[i]+'</span>'}
 function storyEnd(ending,a=account()){if(ending===2&&a.latePaid&&!a.unpaid)return '고객의 계약 날짜는 함께 고쳤다. 우리 집 달력은 늦게나마 어머니와 같이 고쳤다. 두 날짜 사이에 빨간 줄이 하나 남았다.';return ['두 해 전 이 강을 건널 때는 얼마나 오를지만 궁금했다. 지금은 돈이 필요한 날을 먼저 묻는다.','내 책상은 제자리를 찾았다. 아직 끝내지 못한 일이 하나 있다. 열차가 역에 닿기 전에 고객 번호를 눌렀다.','고객의 계약 날짜는 함께 고쳤다. 정작 우리 집 달력은 어머니 혼자 고쳐야 했다.','접힌 안내장을 다시 폈다. 이번에는 수익률 옆 빈칸에 두 날짜를 적었다. 이삿날, 그리고 답장을 약속한 날.'][ending]}
@@ -1316,7 +1318,7 @@ case 5:return speak('hero_웃음','월급을 나눴다.',next(6,'일하러 간�
 case 6:return speak('senior_대화',nick9()+' 씨, 이 펀드 설명회 첫 장을 맡아 줘.<br>집 대출을 제때 못 갚는 연체가 늘고 있어. 자료 두 개만 골라 읽어 봐.',next(7,'자료를 편다　▶'),{book:row('상품','글로벌 주택채권 인컴 펀드')+'<p>미국 사람들이 집을 살 때 빌린 돈에 투자하는 상품이다. 잘 갚으면 이자를 받고, 못 갚으면 손해를 본다.</p>'})
 case 7:{const k=x.open
  return scene({q:'고객이 꼭 알아야 할 문장은?',cls:'docs',see:'<div class="tabs">'+docs.map((v,j)=>btn(v+'<span class="dots">'+[0,1].map(n=>'<i class="'+(x.f.filter(q=>Math.floor(q/2)===j).length>n?'on':'')+'"></i>').join('')+'</span>','doc('+j+')',k===j?'gold':'')).join('')+'</div>'+(k<0?plate('자료 두 개를 골라<br>두 문장씩 표시한다'):'<div class="paper">'+[2*k,-1,2*k+1].map(j=>btn(j<0?['서류는 본사와 각 지점에 비치한다.','보고서는 매월 첫째 주에 발행한다.','설명회 장소는 본사 회의실이다.'][k]:x.f.includes(j)?'<mark>✓ '+facts[j]+'</mark>':facts[j],j<0?'hint()':'mark('+j+')')).join('')+'<div id=hint role=status></div></div>'),
-  acts:(x.f.length?btn('모두 지운다','resetDocs()'):'')+btn('조사를 마친다　▶','act(8)','gold',x.f.length!==4)})}
+  acts:btn('모두 지운다','resetDocs()','',!x.f.length)+btn('조사를 마친다　▶','act(8)','gold',x.f.length!==4)})}
 case 8:return speak('senior_대화',['연체가 더 늘면,<br>고객이 돈을 제때 찾을 수 있을까?','돈을 쓸 날과 들어올 날을 맞춰 봤구나.<br>고객에게도 그 날짜부터 물어보자.','못 갚는 사람은 느는데 판매 목표도 올랐네.<br>약관도 확인해야겠지?'][x.d.reduce((a,b)=>a+b)-1],next(9,'회의실로　▶'))
 case 9:return speak('hero_걱정',branch().lines[1].text,next(10))
 case 10:return speak('park_대화',branch().lines[2].text,next(11,'발표한다　▶'))
